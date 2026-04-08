@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Professional Tally Counter</title>
+    <style>
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        background-color: #00060e;
+        background-image: url("https://images.unsplash.com/photo-1654917475197-e5b701b1dee8?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+      }
+      .counter-card {
+        background: yellowgreen;
+        padding: 2rem;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        text-align: center;
+        width: 300px;
+      }
+      #count {
+        font-size: 80px;
+        font-weight: bold;
+        margin: 10px 0 20px 0;
+        color: #1a73e8;
+      }
+      .controls {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+      }
+      button {
+        border: none;
+        border-radius: 12px;
+        padding: 20px;
+        font-size: 24px;
+        font-weight: bold;
+        cursor: pointer;
+        transition:
+          transform 0.1s,
+          background 0.2s;
+        width: 80px;
+      }
+      button:active {
+        transform: scale(0.95);
+      }
+      .btn-plus {
+        background-color: #34a853;
+        color: white;
+      }
+      .btn-minus {
+        background-color: #ea4335;
+        color: white;
+      }
+      .btn-reset {
+        background: none;
+        color: #444; /* Darker for better visibility on yellowgreen */
+        font-size: 14px;
+        margin-top: 30px;
+        width: auto;
+        text-decoration: underline;
+        padding: 5px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="counter-card">
+      <div
+        style="
+          color: #202124;
+          text-transform: uppercase;
+          letter-spacing: 1.5px;
+          font-size: 14px;
+          font-weight: 900;
+        "
+      >
+        Tolly Counter
+      </div>
+      
+      <div id="count">0</div>
+
+      <div class="controls">
+        <button class="btn-minus" onclick="update(-1)">-</button>
+        <button class="btn-plus" onclick="update(1)">+</button>
+      </div>
+
+      <button class="btn-reset" onclick="resetCount()">Reset Counter</button>
+    </div>
+
+    <script>
+      let currentCount = parseInt(localStorage.getItem("tallyCount")) || 0;
+      const display = document.getElementById("count");
+      display.innerText = currentCount;
+
+      function update(value) {
+        currentCount += value;
+        display.innerText = currentCount;
+        localStorage.setItem("tallyCount", currentCount);
+      }
+
+      function resetCount() {
+        if (confirm("Are you sure you want to reset the count?")) {
+          currentCount = 0;
+          display.innerText = currentCount;
+          localStorage.setItem("tallyCount", 0);
+        }
+      }
+    </script>
+  </body>
+</html>
